@@ -1,12 +1,12 @@
 #include <algorithm>
-#include <charconv>
+#include <array>
+//#include <charconv>
 #include <fstream>
 #include <functional>
 #include <iostream>
-#include <memory>
-#include <ranges>
+//#include <memory>
 #include <unordered_map>
-#include <vector>
+#include <utility>
 
 int main() {
 	/*
@@ -39,11 +39,23 @@ int main() {
 		++counter[value];
 	}
 
-	std::vector<std::pair<int, int>> sorted(counter.begin(), counter.end());
-	// Potential speed up with partial_sort_copy twice for top 3 and bottom 3 elements
-	std::ranges::sort(sorted, std::ranges::greater{}, &std::pair<int, int>::second);
+	std::array<std::pair<int, int>, 3> top;
+	std::ranges::partial_sort_copy(
+	    counter,
+	    top,
+	    std::ranges::greater{},
+	    &std::pair<const int, int>::second,
+	    &std::pair<int, int>::second
+	);
+	std::cout << "Part 1: " << top[0].first * top[1].first * top[2].first << '\n';
 
-	std::cout << "Part 1: " << sorted[0].first * sorted[1].first * sorted[2].first << '\n';
-	auto rev = sorted | std::views::reverse;
-	std::cout << "Part 2: " << rev[0].first * rev[1].first * rev[2].first << '\n';
+	std::array<std::pair<int, int>, 3> bottom;
+	std::ranges::partial_sort_copy(
+	    counter,
+	    bottom,
+	    std::ranges::less{},
+	    &std::pair<const int, int>::second,
+	    &std::pair<int, int>::second
+	);
+	std::cout << "Part 2: " << bottom[0].first * bottom[1].first * bottom[2].first << '\n';
 }
