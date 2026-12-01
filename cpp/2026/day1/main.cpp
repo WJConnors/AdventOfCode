@@ -2,11 +2,9 @@
 #include <array>
 //#include <charconv>
 #include <fstream>
-#include <functional>
 #include <iostream>
 //#include <memory>
 #include <unordered_map>
-#include <utility>
 
 int main() {
 	/*
