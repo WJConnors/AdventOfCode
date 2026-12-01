@@ -1,5 +1,4 @@
 #include <algorithm>
-#include <array>
 //#include <charconv>
 #include <fstream>
 #include <iostream>
@@ -37,23 +36,23 @@ int main() {
 		++counter[value];
 	}
 
-	std::array<std::pair<int, int>, 3> top;
+	std::pair<int, int> most[3];
 	std::ranges::partial_sort_copy(
 	    counter,
-	    top,
+	    most,
 	    std::ranges::greater{},
 	    &std::pair<const int, int>::second,
 	    &std::pair<int, int>::second
 	);
-	std::cout << "Part 1: " << top[0].first * top[1].first * top[2].first << '\n';
+	std::cout << "Part 1: " << most[0].first * most[1].first * most[2].first << '\n';
 
-	std::array<std::pair<int, int>, 3> bottom;
+	std::pair<int, int> least[3];
 	std::ranges::partial_sort_copy(
 	    counter,
-	    bottom,
+	    least,
 	    std::ranges::less{},
 	    &std::pair<const int, int>::second,
 	    &std::pair<int, int>::second
 	);
-	std::cout << "Part 2: " << bottom[0].first * bottom[1].first * bottom[2].first << '\n';
+	std::cout << "Part 2: " << least[0].first * least[1].first * least[2].first << '\n';
 }
