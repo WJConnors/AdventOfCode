@@ -73,4 +73,12 @@ int main() {
 	}
 
 	std::cout << "Part 2: " << long_distance << '\n';
+
+	int mathematical_distance = total_chars * 6;
+	for (int i : char_count) {
+	    if (i > 0) mathematical_distance--;
+		std::cout << i << '\n';
+	}
+
+	std::cout << "Part 2 Mathematically: " << mathematical_distance << '\n';
 }
