@@ -53,32 +53,10 @@ int main() {
 	int total_chars = char_count[0] + char_count[1] + char_count[2] + char_count[3] +
 	                  char_count[4] + char_count[5];
 
-	// ToDo: Optimise to mathematically calculate answer rather than work backwards
-	// This has a maximum of 5 times it can walk backwards so given the limited character list it
-	// might be O(1) but either way it would be better mathematically
-	int long_distance = 0;
-	int start_index = 0;
-	int dest_index;
-	for (int i = 0; i < total_chars; i++) {
-		dest_index = start_index;
-		while (true) {
-			if (char_count[dest_index] > 0) {
-				long_distance += calc_distance(start_index, dest_index);
-				char_count[dest_index]--;
-				start_index = dest_index;
-				break;
-			}
-			dest_index = (--dest_index + 6) % 6;
-		}
-	}
-
-	std::cout << "Part 2: " << long_distance << '\n';
-
 	int mathematical_distance = total_chars * 6;
 	for (int i : char_count) {
 	    if (i > 0) mathematical_distance--;
-		std::cout << i << '\n';
 	}
 
-	std::cout << "Part 2 Mathematically: " << mathematical_distance << '\n';
+	std::cout << "Part 2: " << mathematical_distance << '\n';
 }
