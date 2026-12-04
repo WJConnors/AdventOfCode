@@ -31,7 +31,6 @@ int main() {
 	}
 
 	std::mdspan grid(data.data(), rows.size(), width);
-	std::cout << grid.extent(0) << ' ' << grid.extent(1) << "\n\n";
 	int grid_height = grid.extent(0);
 	int grid_width = grid.extent(1);
 	int count_p1 = 0;
